@@ -23,9 +23,9 @@ RUN apt-get update && apt-get upgrade -y \
 # from SHASUMS256.txt of https://github.com/jdx/mise/releases.
 # TARGETARCH is set by buildx (amd64 / arm64); mise names them x64 / arm64.
 ARG TARGETARCH
-ARG MISE_VERSION=2026.12.3
-ARG MISE_SHA256_X64=81d651c94870c76e34958b41ddf9b8ff5fa7aec0bd0a496b2c141c1d1cb75640
-ARG MISE_SHA256_ARM64=6bb0706a6a4b227ea8e8994b160e7ee9659ebc5c2d1105c5eb28f9300fa5cdec
+ARG MISE_VERSION=2026.12.6
+ARG MISE_SHA256_X64=78c52668fc94bc7e4b82a902f9a192f80296edd7a04990c4ff4da47d174ccdef
+ARG MISE_SHA256_ARM64=1ce80ad2b79f13e322c33ae25ecb221b1951fc25c85d5c52a19d05d5d6772395
 RUN if [ "$TARGETARCH" = arm64 ]; then arch=arm64 sum="$MISE_SHA256_ARM64"; \
     else arch=x64 sum="$MISE_SHA256_X64"; fi \
     && curl -fsSL "https://github.com/jdx/mise/releases/download/v$MISE_VERSION/mise-v$MISE_VERSION-linux-$arch" \
